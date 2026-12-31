@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: edmo-360-campaign-planner
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/edmo360.sqlite
+      - key: AI_PROVIDER
+        value: template
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: edmo360-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
